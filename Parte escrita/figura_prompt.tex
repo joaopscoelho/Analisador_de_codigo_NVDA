@@ -1,0 +1,40 @@
+% Figura: exemplo real da mensagem do usuario montada pela analise estatica.
+% Conteudo conferido contra analisador/llm/prompts.py (mensagens_regiao),
+% o projeto de exemplo (testes/fixtures/projeto_exemplo/persistencia.py) e
+% a execucao gravada em prototipo/saida_gemma4.json (745 tokens de prompt).
+\begin{figure}[htbp]
+  \centering
+  \caption{Mensagem do usuário montada pela análise estática para a região \texttt{salvar} do projeto de exemplo}
+  \label{fig:prompt}
+  \fbox{\begin{minipage}{0.92\linewidth}
+  \footnotesize
+  \begin{flushleft}
+  \texttt{Tarefa: explique esta região de código em no máximo 12 frases.}\\
+  \texttt{Diga primeiro o que a região faz e depois, um a um, os pontos}\\
+  \texttt{críticos listados abaixo, do mais grave ao menos grave.}\\[\medskipamount]
+  \texttt{Região: salvar(self, funcionario, setor), método, no arquivo}\\
+  \texttt{persistencia.py, da linha 12 à linha 19.}\\
+  \texttt{Quem chama esta região: contratar\_funcionario (arquivo}\\
+  \texttt{persistencia.py).}\\
+  \texttt{O que esta região chama dentro do projeto: nenhum.}\\
+  \texttt{Dependências externas usadas: self.conexao.execute.}\\[\medskipamount]
+  \texttt{Pontos críticos detectados por análise estática:}\\
+  \texttt{Ponto 1: linha 14, gravidade 5 de 5, chamada a dependência}\\
+  \texttt{externa, como banco de dados, arquivo ou rede.}\\
+  \texttt{Trecho: self.conexao.execute(}\\
+  \texttt{Ponto 2: linha 13, gravidade 4 de 5, tratamento de exceção.}\\
+  \texttt{Trecho: try:}\\[\medskipamount]
+  \texttt{Código da região, com o número de cada linha:}\\
+  \texttt{12:~~~~def salvar(self, funcionario, setor):}\\
+  \texttt{13:~~~~~~~~try:}\\
+  \texttt{14:~~~~~~~~~~~~self.conexao.execute(}\\
+  \texttt{15:~~~~~~~~~~~~~~~~\textquotedbl{}INSERT INTO funcionario (nome, setor\_id)}\\
+  \texttt{~~~~~~~~~~~~~~~~~~~~VALUES (?, ?)\textquotedbl{},}\\
+  \texttt{16:~~~~~~~~~~~~~~~~(funcionario.nome, setor.id),}\\
+  \texttt{17:~~~~~~~~~~~~)}\\
+  \texttt{18:~~~~~~~~except Exception as erro:}\\
+  \texttt{19:~~~~~~~~~~~~raise RuntimeError(f\textquotedbl{}Falha ao salvar: \{erro\}\textquotedbl{})}
+  \end{flushleft}
+  \end{minipage}}
+  \legend{Fonte: Elaborado pelo autor, a partir da requisição gerada pelo protótipo. A instrução de sistema, enviada junto com esta mensagem, é reproduzida no Apêndice~\ref{ap:prompts}. Na execução registrada, esta mensagem ocupou 745 \textit{tokens}; a linha 15 foi quebrada para caber na página. A resposta que o modelo devolveu a esta requisição é a reproduzida na Figura~\ref{fig:saida}.}
+\end{figure}

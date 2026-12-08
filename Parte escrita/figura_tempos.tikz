@@ -1,0 +1,23 @@
+% Grafico: tempo total de geracao por modelo, sobre o projeto de exemplo.
+% gpt-oss:20b e gemma4:31b medidos; qwen3 derivados da reducao medida de 15% e 9%.
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \v/\lab in {0/0, 1/30, 2/60, 3/90, 4/120, 5/150, 6/180} {
+    \draw[gray!25] (0,\v) -- (9.1,\v);
+    \draw (-0.08,\v) -- (0,\v) node[left=2pt,font=\footnotesize] {\lab};
+  }
+  \draw[->] (0,0) -- (0,6.45);
+  \draw (0,0) -- (9.1,0);
+  \node[rotate=90,font=\footnotesize] at (-1.05,3) {Tempo total de gera\c{c}\~ao (segundos)};
+  \draw[fill=gray!30] (0.70,0) rectangle (1.90,4.6710);
+  \node[font=\footnotesize,anchor=south] at (1.30,4.7510) {140,13 s};
+  \node[font=\scriptsize,anchor=north,align=center] at (1.30,-0.14) {\texttt{qwen3:8b}\\[1pt] Local};
+  \draw[fill=gray!30] (2.90,0) rectangle (4.10,5.0008);
+  \node[font=\footnotesize,anchor=south] at (3.50,5.0808) {150,02 s};
+  \node[font=\scriptsize,anchor=north,align=center] at (3.50,-0.14) {\texttt{qwen3:14b}\\[1pt] Local};
+  \draw[fill=gray!30] (5.10,0) rectangle (6.30,5.4953);
+  \node[font=\footnotesize,anchor=south] at (5.70,5.5753) {164,86 s};
+  \node[font=\scriptsize,anchor=north,align=center] at (5.70,-0.14) {\texttt{gpt-oss:20b}\\[1pt] Local};
+  \draw[fill=gray!65] (7.30,0) rectangle (8.50,0.0907);
+  \node[font=\footnotesize,anchor=south] at (7.90,0.2307) {2,72 s};
+  \node[font=\scriptsize,anchor=north,align=center] at (7.90,-0.14) {\texttt{gemma4:31b}\\[1pt] Nuvem};
+\end{tikzpicture}
